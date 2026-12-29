@@ -13,6 +13,18 @@ namespace Pulumiverse.Cpln.Inputs
 
     public sealed class GetOrgAuthConfigArgs : global::Pulumi.InvokeArgs
     {
+        [Input("allowedProviders", required: true)]
+        private List<string>? _allowedProviders;
+
+        /// <summary>
+        /// The sign-in providers members can use to access the org. Every provider is allowed when not set.
+        /// </summary>
+        public List<string> AllowedProviders
+        {
+            get => _allowedProviders ?? (_allowedProviders = new List<string>());
+            set => _allowedProviders = value;
+        }
+
         [Input("domainAutoMembers", required: true)]
         private List<string>? _domainAutoMembers;
 

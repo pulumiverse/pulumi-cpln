@@ -33244,9 +33244,11 @@ func (o Mk8sTritonProviderNodePoolTaintArrayOutput) Index(i pulumi.IntInput) Mk8
 }
 
 type OrgAuthConfig struct {
-	// List of domains which will auto-provision users when authenticating using SAML.
+	// The sign-in providers members can use to access the org. Members who sign in with any other provider, including SAML, are denied. Omit to allow every provider. Valid values: `email`, `github`, `google`, or `microsoft`.
+	AllowedProviders []string `pulumi:"allowedProviders"`
+	// List of domains which will auto-provision users when authenticating using SAML. Conflicts with `allowedProviders`.
 	DomainAutoMembers []string `pulumi:"domainAutoMembers"`
-	// Enforce SAML only authentication.
+	// Enforce SAML only authentication. Conflicts with `allowedProviders` when `true`. Default: `false`.
 	SamlOnly *bool `pulumi:"samlOnly"`
 }
 
@@ -33262,9 +33264,11 @@ type OrgAuthConfigInput interface {
 }
 
 type OrgAuthConfigArgs struct {
-	// List of domains which will auto-provision users when authenticating using SAML.
+	// The sign-in providers members can use to access the org. Members who sign in with any other provider, including SAML, are denied. Omit to allow every provider. Valid values: `email`, `github`, `google`, or `microsoft`.
+	AllowedProviders pulumi.StringArrayInput `pulumi:"allowedProviders"`
+	// List of domains which will auto-provision users when authenticating using SAML. Conflicts with `allowedProviders`.
 	DomainAutoMembers pulumi.StringArrayInput `pulumi:"domainAutoMembers"`
-	// Enforce SAML only authentication.
+	// Enforce SAML only authentication. Conflicts with `allowedProviders` when `true`. Default: `false`.
 	SamlOnly pulumi.BoolPtrInput `pulumi:"samlOnly"`
 }
 
@@ -33345,12 +33349,17 @@ func (o OrgAuthConfigOutput) ToOrgAuthConfigPtrOutputWithContext(ctx context.Con
 	}).(OrgAuthConfigPtrOutput)
 }
 
-// List of domains which will auto-provision users when authenticating using SAML.
+// The sign-in providers members can use to access the org. Members who sign in with any other provider, including SAML, are denied. Omit to allow every provider. Valid values: `email`, `github`, `google`, or `microsoft`.
+func (o OrgAuthConfigOutput) AllowedProviders() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v OrgAuthConfig) []string { return v.AllowedProviders }).(pulumi.StringArrayOutput)
+}
+
+// List of domains which will auto-provision users when authenticating using SAML. Conflicts with `allowedProviders`.
 func (o OrgAuthConfigOutput) DomainAutoMembers() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v OrgAuthConfig) []string { return v.DomainAutoMembers }).(pulumi.StringArrayOutput)
 }
 
-// Enforce SAML only authentication.
+// Enforce SAML only authentication. Conflicts with `allowedProviders` when `true`. Default: `false`.
 func (o OrgAuthConfigOutput) SamlOnly() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v OrgAuthConfig) *bool { return v.SamlOnly }).(pulumi.BoolPtrOutput)
 }
@@ -33379,7 +33388,17 @@ func (o OrgAuthConfigPtrOutput) Elem() OrgAuthConfigOutput {
 	}).(OrgAuthConfigOutput)
 }
 
-// List of domains which will auto-provision users when authenticating using SAML.
+// The sign-in providers members can use to access the org. Members who sign in with any other provider, including SAML, are denied. Omit to allow every provider. Valid values: `email`, `github`, `google`, or `microsoft`.
+func (o OrgAuthConfigPtrOutput) AllowedProviders() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *OrgAuthConfig) []string {
+		if v == nil {
+			return nil
+		}
+		return v.AllowedProviders
+	}).(pulumi.StringArrayOutput)
+}
+
+// List of domains which will auto-provision users when authenticating using SAML. Conflicts with `allowedProviders`.
 func (o OrgAuthConfigPtrOutput) DomainAutoMembers() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *OrgAuthConfig) []string {
 		if v == nil {
@@ -33389,7 +33408,7 @@ func (o OrgAuthConfigPtrOutput) DomainAutoMembers() pulumi.StringArrayOutput {
 	}).(pulumi.StringArrayOutput)
 }
 
-// Enforce SAML only authentication.
+// Enforce SAML only authentication. Conflicts with `allowedProviders` when `true`. Default: `false`.
 func (o OrgAuthConfigPtrOutput) SamlOnly() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *OrgAuthConfig) *bool {
 		if v == nil {
@@ -58473,6 +58492,8 @@ func (o GetLocationsLocationGeoArrayOutput) Index(i pulumi.IntInput) GetLocation
 }
 
 type GetOrgAuthConfig struct {
+	// The sign-in providers members can use to access the org. Every provider is allowed when not set.
+	AllowedProviders []string `pulumi:"allowedProviders"`
 	// List of domains which will auto-provision users when authenticating using SAML.
 	DomainAutoMembers []string `pulumi:"domainAutoMembers"`
 	// Enforce SAML only authentication.
@@ -58491,6 +58512,8 @@ type GetOrgAuthConfigInput interface {
 }
 
 type GetOrgAuthConfigArgs struct {
+	// The sign-in providers members can use to access the org. Every provider is allowed when not set.
+	AllowedProviders pulumi.StringArrayInput `pulumi:"allowedProviders"`
 	// List of domains which will auto-provision users when authenticating using SAML.
 	DomainAutoMembers pulumi.StringArrayInput `pulumi:"domainAutoMembers"`
 	// Enforce SAML only authentication.
@@ -58574,6 +58597,11 @@ func (o GetOrgAuthConfigOutput) ToGetOrgAuthConfigPtrOutputWithContext(ctx conte
 	}).(GetOrgAuthConfigPtrOutput)
 }
 
+// The sign-in providers members can use to access the org. Every provider is allowed when not set.
+func (o GetOrgAuthConfigOutput) AllowedProviders() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetOrgAuthConfig) []string { return v.AllowedProviders }).(pulumi.StringArrayOutput)
+}
+
 // List of domains which will auto-provision users when authenticating using SAML.
 func (o GetOrgAuthConfigOutput) DomainAutoMembers() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetOrgAuthConfig) []string { return v.DomainAutoMembers }).(pulumi.StringArrayOutput)
@@ -58606,6 +58634,16 @@ func (o GetOrgAuthConfigPtrOutput) Elem() GetOrgAuthConfigOutput {
 		var ret GetOrgAuthConfig
 		return ret
 	}).(GetOrgAuthConfigOutput)
+}
+
+// The sign-in providers members can use to access the org. Every provider is allowed when not set.
+func (o GetOrgAuthConfigPtrOutput) AllowedProviders() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *GetOrgAuthConfig) []string {
+		if v == nil {
+			return nil
+		}
+		return v.AllowedProviders
+	}).(pulumi.StringArrayOutput)
 }
 
 // List of domains which will auto-provision users when authenticating using SAML.

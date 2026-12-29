@@ -13178,7 +13178,9 @@ class OrgAuthConfig(dict):
     @staticmethod
     def __key_warning(key: str):
         suggest = None
-        if key == "domainAutoMembers":
+        if key == "allowedProviders":
+            suggest = "allowed_providers"
+        elif key == "domainAutoMembers":
             suggest = "domain_auto_members"
         elif key == "samlOnly":
             suggest = "saml_only"
@@ -13195,21 +13197,34 @@ class OrgAuthConfig(dict):
         return super().get(key, default)
 
     def __init__(__self__, *,
-                 domain_auto_members: Sequence[_builtins.str],
+                 allowed_providers: Optional[Sequence[_builtins.str]] = None,
+                 domain_auto_members: Optional[Sequence[_builtins.str]] = None,
                  saml_only: Optional[_builtins.bool] = None):
         """
-        :param Sequence[_builtins.str] domain_auto_members: List of domains which will auto-provision users when authenticating using SAML.
-        :param _builtins.bool saml_only: Enforce SAML only authentication.
+        :param Sequence[_builtins.str] allowed_providers: The sign-in providers members can use to access the org. Members who sign in with any other provider, including SAML, are denied. Omit to allow every provider. Valid values: `email`, `github`, `google`, or `microsoft`.
+        :param Sequence[_builtins.str] domain_auto_members: List of domains which will auto-provision users when authenticating using SAML. Conflicts with `allowed_providers`.
+        :param _builtins.bool saml_only: Enforce SAML only authentication. Conflicts with `allowed_providers` when `true`. Default: `false`.
         """
-        pulumi.set(__self__, "domain_auto_members", domain_auto_members)
+        if allowed_providers is not None:
+            pulumi.set(__self__, "allowed_providers", allowed_providers)
+        if domain_auto_members is not None:
+            pulumi.set(__self__, "domain_auto_members", domain_auto_members)
         if saml_only is not None:
             pulumi.set(__self__, "saml_only", saml_only)
 
     @_builtins.property
-    @pulumi.getter(name="domainAutoMembers")
-    def domain_auto_members(self) -> Sequence[_builtins.str]:
+    @pulumi.getter(name="allowedProviders")
+    def allowed_providers(self) -> Optional[Sequence[_builtins.str]]:
         """
-        List of domains which will auto-provision users when authenticating using SAML.
+        The sign-in providers members can use to access the org. Members who sign in with any other provider, including SAML, are denied. Omit to allow every provider. Valid values: `email`, `github`, `google`, or `microsoft`.
+        """
+        return pulumi.get(self, "allowed_providers")
+
+    @_builtins.property
+    @pulumi.getter(name="domainAutoMembers")
+    def domain_auto_members(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        List of domains which will auto-provision users when authenticating using SAML. Conflicts with `allowed_providers`.
         """
         return pulumi.get(self, "domain_auto_members")
 
@@ -13217,7 +13232,7 @@ class OrgAuthConfig(dict):
     @pulumi.getter(name="samlOnly")
     def saml_only(self) -> Optional[_builtins.bool]:
         """
-        Enforce SAML only authentication.
+        Enforce SAML only authentication. Conflicts with `allowed_providers` when `true`. Default: `false`.
         """
         return pulumi.get(self, "saml_only")
 
@@ -22013,14 +22028,25 @@ class GetLocationsLocationGeoResult(dict):
 @pulumi.output_type
 class GetOrgAuthConfigResult(dict):
     def __init__(__self__, *,
+                 allowed_providers: Sequence[_builtins.str],
                  domain_auto_members: Sequence[_builtins.str],
                  saml_only: _builtins.bool):
         """
+        :param Sequence[_builtins.str] allowed_providers: The sign-in providers members can use to access the org. Every provider is allowed when not set.
         :param Sequence[_builtins.str] domain_auto_members: List of domains which will auto-provision users when authenticating using SAML.
         :param _builtins.bool saml_only: Enforce SAML only authentication.
         """
+        pulumi.set(__self__, "allowed_providers", allowed_providers)
         pulumi.set(__self__, "domain_auto_members", domain_auto_members)
         pulumi.set(__self__, "saml_only", saml_only)
+
+    @_builtins.property
+    @pulumi.getter(name="allowedProviders")
+    def allowed_providers(self) -> Sequence[_builtins.str]:
+        """
+        The sign-in providers members can use to access the org. Every provider is allowed when not set.
+        """
+        return pulumi.get(self, "allowed_providers")
 
     @_builtins.property
     @pulumi.getter(name="domainAutoMembers")

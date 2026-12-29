@@ -56,6 +56,7 @@ namespace Pulumiverse.Cpln
         /// 
         /// - **domain_auto_members** (Set of String) List of domains that auto-provision users when authenticating using SAML.
         /// - **saml_only** (Boolean) Enforces SAML-only authentication.
+        /// - **allowed_providers** (Set of String) The sign-in providers members can use to access the org. Every provider is allowed when not set.
         /// 
         /// &lt;a id="nestedblock--security"&gt;&lt;/a&gt;
         /// 
@@ -170,6 +171,7 @@ namespace Pulumiverse.Cpln
         /// 
         /// - **domain_auto_members** (Set of String) List of domains that auto-provision users when authenticating using SAML.
         /// - **saml_only** (Boolean) Enforces SAML-only authentication.
+        /// - **allowed_providers** (Set of String) The sign-in providers members can use to access the org. Every provider is allowed when not set.
         /// 
         /// &lt;a id="nestedblock--security"&gt;&lt;/a&gt;
         /// 
@@ -284,6 +286,7 @@ namespace Pulumiverse.Cpln
         /// 
         /// - **domain_auto_members** (Set of String) List of domains that auto-provision users when authenticating using SAML.
         /// - **saml_only** (Boolean) Enforces SAML-only authentication.
+        /// - **allowed_providers** (Set of String) The sign-in providers members can use to access the org. Every provider is allowed when not set.
         /// 
         /// &lt;a id="nestedblock--security"&gt;&lt;/a&gt;
         /// 

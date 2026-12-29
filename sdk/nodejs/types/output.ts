@@ -1006,6 +1006,10 @@ export interface GetLocationsLocationGeo {
 
 export interface GetOrgAuthConfig {
     /**
+     * The sign-in providers members can use to access the org. Every provider is allowed when not set.
+     */
+    allowedProviders: string[];
+    /**
      * List of domains which will auto-provision users when authenticating using SAML.
      */
     domainAutoMembers: string[];
@@ -5045,11 +5049,15 @@ export interface Mk8sTritonProviderNodePoolTaint {
 
 export interface OrgAuthConfig {
     /**
-     * List of domains which will auto-provision users when authenticating using SAML.
+     * The sign-in providers members can use to access the org. Members who sign in with any other provider, including SAML, are denied. Omit to allow every provider. Valid values: `email`, `github`, `google`, or `microsoft`.
      */
-    domainAutoMembers: string[];
+    allowedProviders?: string[];
     /**
-     * Enforce SAML only authentication.
+     * List of domains which will auto-provision users when authenticating using SAML. Conflicts with `allowedProviders`.
+     */
+    domainAutoMembers?: string[];
+    /**
+     * Enforce SAML only authentication. Conflicts with `allowedProviders` when `true`. Default: `false`.
      */
     samlOnly: boolean;
 }
