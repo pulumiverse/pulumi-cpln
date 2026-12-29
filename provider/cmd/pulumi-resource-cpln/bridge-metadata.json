@@ -1075,6 +1075,9 @@
                         "maxItemsOne": true,
                         "elem": {
                             "fields": {
+                                "allowed_providers": {
+                                    "maxItemsOne": false
+                                },
                                 "domain_auto_members": {
                                     "maxItemsOne": false
                                 }
@@ -1971,6 +1974,9 @@
                         "maxItemsOne": true,
                         "elem": {
                             "fields": {
+                                "allowed_providers": {
+                                    "maxItemsOne": false
+                                },
                                 "domain_auto_members": {
                                     "maxItemsOne": false
                                 }

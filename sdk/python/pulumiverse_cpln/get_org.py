@@ -204,6 +204,7 @@ def get_org(auth_config: Optional[Union['GetOrgAuthConfigArgs', 'GetOrgAuthConfi
 
     - **domain_auto_members** (Set of String) List of domains that auto-provision users when authenticating using SAML.
     - **saml_only** (Boolean) Enforces SAML-only authentication.
+    - **allowed_providers** (Set of String) The sign-in providers members can use to access the org. Every provider is allowed when not set.
 
     <a id="nestedblock--security"></a>
 
@@ -330,6 +331,7 @@ def get_org_output(auth_config: Optional[pulumi.Input[Optional[Union['GetOrgAuth
 
     - **domain_auto_members** (Set of String) List of domains that auto-provision users when authenticating using SAML.
     - **saml_only** (Boolean) Enforces SAML-only authentication.
+    - **allowed_providers** (Set of String) The sign-in providers members can use to access the org. Every provider is allowed when not set.
 
     <a id="nestedblock--security"></a>
 

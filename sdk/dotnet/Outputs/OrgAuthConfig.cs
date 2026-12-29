@@ -15,20 +15,27 @@ namespace Pulumiverse.Cpln.Outputs
     public sealed class OrgAuthConfig
     {
         /// <summary>
-        /// List of domains which will auto-provision users when authenticating using SAML.
+        /// The sign-in providers members can use to access the org. Members who sign in with any other provider, including SAML, are denied. Omit to allow every provider. Valid values: `Email`, `Github`, `Google`, or `Microsoft`.
+        /// </summary>
+        public readonly ImmutableArray<string> AllowedProviders;
+        /// <summary>
+        /// List of domains which will auto-provision users when authenticating using SAML. Conflicts with `AllowedProviders`.
         /// </summary>
         public readonly ImmutableArray<string> DomainAutoMembers;
         /// <summary>
-        /// Enforce SAML only authentication.
+        /// Enforce SAML only authentication. Conflicts with `AllowedProviders` when `True`. Default: `False`.
         /// </summary>
         public readonly bool? SamlOnly;
 
         [OutputConstructor]
         private OrgAuthConfig(
+            ImmutableArray<string> allowedProviders,
+
             ImmutableArray<string> domainAutoMembers,
 
             bool? samlOnly)
         {
+            AllowedProviders = allowedProviders;
             DomainAutoMembers = domainAutoMembers;
             SamlOnly = samlOnly;
         }

@@ -15,6 +15,10 @@ namespace Pulumiverse.Cpln.Outputs
     public sealed class GetOrgAuthConfigResult
     {
         /// <summary>
+        /// The sign-in providers members can use to access the org. Every provider is allowed when not set.
+        /// </summary>
+        public readonly ImmutableArray<string> AllowedProviders;
+        /// <summary>
         /// List of domains which will auto-provision users when authenticating using SAML.
         /// </summary>
         public readonly ImmutableArray<string> DomainAutoMembers;
@@ -25,10 +29,13 @@ namespace Pulumiverse.Cpln.Outputs
 
         [OutputConstructor]
         private GetOrgAuthConfigResult(
+            ImmutableArray<string> allowedProviders,
+
             ImmutableArray<string> domainAutoMembers,
 
             bool samlOnly)
         {
+            AllowedProviders = allowedProviders;
             DomainAutoMembers = domainAutoMembers;
             SamlOnly = samlOnly;
         }

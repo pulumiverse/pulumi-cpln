@@ -13,11 +13,23 @@ namespace Pulumiverse.Cpln.Inputs
 
     public sealed class OrgAuthConfigArgs : global::Pulumi.ResourceArgs
     {
-        [Input("domainAutoMembers", required: true)]
+        [Input("allowedProviders")]
+        private InputList<string>? _allowedProviders;
+
+        /// <summary>
+        /// The sign-in providers members can use to access the org. Members who sign in with any other provider, including SAML, are denied. Omit to allow every provider. Valid values: `Email`, `Github`, `Google`, or `Microsoft`.
+        /// </summary>
+        public InputList<string> AllowedProviders
+        {
+            get => _allowedProviders ?? (_allowedProviders = new InputList<string>());
+            set => _allowedProviders = value;
+        }
+
+        [Input("domainAutoMembers")]
         private InputList<string>? _domainAutoMembers;
 
         /// <summary>
-        /// List of domains which will auto-provision users when authenticating using SAML.
+        /// List of domains which will auto-provision users when authenticating using SAML. Conflicts with `AllowedProviders`.
         /// </summary>
         public InputList<string> DomainAutoMembers
         {
@@ -26,7 +38,7 @@ namespace Pulumiverse.Cpln.Inputs
         }
 
         /// <summary>
-        /// Enforce SAML only authentication.
+        /// Enforce SAML only authentication. Conflicts with `AllowedProviders` when `True`. Default: `False`.
         /// </summary>
         [Input("samlOnly")]
         public Input<bool>? SamlOnly { get; set; }
